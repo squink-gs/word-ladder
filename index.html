@@ -23,7 +23,12 @@
 
     <!-- Creating a form for taking in the user's input -->
     <form id="guess-form">
-        <input type="text" id="guess" placeholder="Enter your guess" required>
+        <input 
+            type="text" 
+            id="guess" 
+            placeholder="Enter your guess" 
+            autocomplete="off"
+            required>
 
         <button type="submit">Submit</button>
     </form>
@@ -33,6 +38,9 @@
 
     <!-- Creating a message area -->
     <p id="message" aria-live="polite"></p> <!-- ari-live allows screen readers to announce updates-->
+
+    <!-- Displaying the number of turns -->
+    <p>No. of Moves: <span id="move-count">0</span></p>
     
 </body>
 

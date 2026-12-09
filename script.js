@@ -43,9 +43,6 @@ function validMove(guess, lastWord) {
     return isValid;
 }
 
-
-let currentWord = "COLD";
-
 // Small set of allowed words for MVP:
 const allowedWords = [
     "COLD",
@@ -54,12 +51,30 @@ const allowedWords = [
     "WARD",
     "WARM",
     "WORD",
+    "CART",
+    "WART",
 ];
+
+// ~~~~ GAME OBJECT ~~~~:
+const startWord = "COLD";
+const targetWord = "WARM";
+
+// Initilaizing the current word to the starting word:
+let currentWord = startWord;
+
+let game = {
+    startWord: startWord,
+    targetWord: targetWord,
+    history: [startWord],
+    status: "playing"
+};
 
 // Processing user responses:
 const guessForm = document.querySelector("#guess-form");
 const messageDisplay = document.querySelector("#message");
+const moveDisplay = document.querySelector("#move-count");
 const wordLadder = document.querySelector("ol");
+let moveCount = 0;
 
 guessForm.addEventListener("submit", (event) => {
     event.preventDefault(); // prevents the page from reloading
@@ -73,13 +88,21 @@ guessForm.addEventListener("submit", (event) => {
         console.log("Valid move.")
         const validGuess = document.createElement("li")
         const boldWord = document.createElement("strong");
+        // Adding the guess to the word ladder;
         boldWord.textContent = userGuess;
         validGuess.appendChild(boldWord);
         wordLadder.appendChild(validGuess);
         currentWord = userGuess;
 
+        // Updating the game history to include guess:
+        game.history.push(userGuess); 
+
+        // Keeping track of the number of moves:
+        moveCount = game.history.length - 1;
+        moveDisplay.textContent = moveCount;
+
         // Checking if the winning condition is met:
-        if (userGuess == "WARM") {     
+        if (userGuess == game.targetWord) {     
             messageDisplay.textContent = "You Won!";
             document.querySelector("#guess").disabled = true;
             document.querySelector("#guess-form button").disabled = true;
@@ -91,18 +114,28 @@ guessForm.addEventListener("submit", (event) => {
     
     // Resetting the text field to clear old guess:
     document.querySelector("#guess").value = "";
+
+    // Logging useful game stats:
+    console.log(game.history);
+    console.log(`No. of moves: ${moveCount}`);
 })
 
 // Resetting the game:
 const reset = document.querySelector("#restart")
 reset.addEventListener("click", (event) => {
-    currentWord = "COLD";   
+    currentWord = startWord;
+    game.history = [startWord]; // resets history to an array containing only startWord 
+    moveCount = 0;
+    console.log(`No. of Moves Post Reset: ${moveCount}`);
+    moveDisplay.textContent = moveCount;
+    
     document.querySelector("#guess").value = "";
     document.querySelector("#guess").disabled = false;
     document.querySelector("#guess-form button").disabled = false;
-    messageDisplay.textContent = "";
-
+    
+    // Clearing the history and message display:
     while (wordLadder.children.length > 1) {
         wordLadder.lastElementChild.remove(); 
     }
+    messageDisplay.textContent = "";
 })

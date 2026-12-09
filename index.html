@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriel's Word Ladder</title>
+</head>
+<body>
+    <h1>Word Ladder</h1>
+    <!-- Displaying the instructions for playing the game -->
+    <h3>How to Play:</h3>
+    <p> The goal of the game is to turn the starting word to the target word by changing only one letter at a time. All attempts must be real words and names do not count. May the odds be ever in your favor. </p>
+    
+    <!-- Displaying the target word -->
+    <h3>Target Word:</h3>
+    <p><strong>WARM</strong></p>
+
+    <!-- Displaying the starting word -->
+    <h3>Starting Word:</h3>
+    <ol>
+        <li><strong>COLD</strong></li>
+    </ol> 
+
+    <!-- Creating a form for taking in the user's input -->
+    <form id="guess-form">
+        <input type="text" id="guess" placeholder="Enter your guess" required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- Creating a message area -->
+    <p id="message" aria-live="polite"></p> <!-- ari-live allows screen readers to announce updates-->
+    
+</body>
+
+<!-- Connecting the HTML to JavaScript file -->
+<script src="script.js"></script>
+
+</html>

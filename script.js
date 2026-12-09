@@ -58,10 +58,12 @@ const allowedWords = [
 
 // Processing user responses:
 const guessForm = document.querySelector("#guess-form");
+const messageDisplay = document.querySelector("#message");
+const wordLadder = document.querySelector("ol");
+
 guessForm.addEventListener("submit", (event) => {
     event.preventDefault(); // prevents the page from reloading
     const userGuess = document.querySelector("#guess").value.toUpperCase();
-    const messageDisplay = document.querySelector("#message");
     document.querySelector("#message").textContent = "";
     console.log(userGuess);
     console.log("Guess submitted.");
@@ -69,7 +71,6 @@ guessForm.addEventListener("submit", (event) => {
     // Checking the validity of the move:
     if (isAllowedWord(userGuess) && validMove(userGuess, currentWord)) {
         console.log("Valid move.")
-        const wordLadder = document.querySelector("ol");
         const validGuess = document.createElement("li")
         const boldWord = document.createElement("strong");
         boldWord.textContent = userGuess;
@@ -78,16 +79,30 @@ guessForm.addEventListener("submit", (event) => {
         currentWord = userGuess;
 
         // Checking if the winning condition is met:
-        if (userGuess == "WARM") {
-            // console.log("You won!");     
+        if (userGuess == "WARM") {     
             messageDisplay.textContent = "You Won!";
+            document.querySelector("#guess").disabled = true;
+            document.querySelector("#guess-form button").disabled = true;
+
         }
     } else {
         messageDisplay.textContent = "Oops, it seems your guess is invalid. Check your guess and try again."
     }
-
+    
     // Resetting the text field to clear old guess:
     document.querySelector("#guess").value = "";
 })
 
-// Testing:
+// Resetting the game:
+const reset = document.querySelector("#restart")
+reset.addEventListener("click", (event) => {
+    currentWord = "COLD";   
+    document.querySelector("#guess").value = "";
+    document.querySelector("#guess").disabled = false;
+    document.querySelector("#guess-form button").disabled = false;
+    messageDisplay.textContent = "";
+
+    while (wordLadder.children.length > 1) {
+        wordLadder.lastElementChild.remove(); 
+    }
+})

@@ -13,12 +13,12 @@
     
     <!-- Displaying the target word -->
     <h3>Target Word:</h3>
-    <p><strong>WARM</strong></p>
+    <p><strong id="target-word"></strong></p>
 
     <!-- Displaying the starting word -->
     <h3>Starting Word:</h3>
     <ol>
-        <li><strong>COLD</strong></li>
+        <li><strong id="start-word"></strong></li>
     </ol> 
 
     <!-- Creating a form for taking in the user's input -->
@@ -30,17 +30,20 @@
             autocomplete="off"
             required>
 
-        <button type="submit">Submit</button>
+        <button type="submit" disabled>Submit</button>
     </form>
 
     <!-- Creating a reset button -->
-    <button id="restart" type="reset">Reset</button>
+    <button id="restart" disabled type="reset">Reset</button>
 
     <!-- Creating a message area -->
     <p id="message" aria-live="polite"></p> <!-- ari-live allows screen readers to announce updates-->
 
     <!-- Displaying the number of turns -->
     <p>No. of Moves: <span id="move-count">0</span></p>
+
+    <!-- Displaying the minimum number of moves -->
+     <p>Minimum moves required: <span id="minimum-moves"></span></p>
     
 </body>
 

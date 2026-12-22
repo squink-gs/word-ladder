@@ -1,3 +1,33 @@
-h1 {
-    
+body {
+    text-align: center;
+}
+
+#instructions {
+    text-align: left;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid gray;
+
+}
+
+#instruction-header {
+    text-align: center;
+}
+
+ol {
+    list-style-position: inside;
+    text-align: center;
+    padding-left: 0;
+}
+
+#restart {
+    margin-top: 15px;
+    background-color: rgb(214, 88, 72);
+    color: white;
+}
+
+#guess-form button {
+    background-color: rgb(72, 138, 214);
+    color: white;
 }

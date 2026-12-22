@@ -4,12 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel's Word Ladder</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1>Word Ladder</h1>
     <!-- Displaying the instructions for playing the game -->
-    <h3>How to Play:</h3>
-    <p> The goal of the game is to turn the starting word to the target word by changing only one letter at a time. All attempts must be real words and names do not count. May the odds be ever in your favor. </p>
+    <section id="instructions">
+        <h3 id="instruction-header">How to Play:</h3>
+        <p> 
+            The goal of the game is to turn the starting word to the target word by changing only one letter at a time. All attempts must be real words and names do not count. May the odds be ever in your favor. 
+        </p>
+    </section>
+    
     
     <!-- Displaying the target word -->
     <h3>Target Word:</h3>
@@ -40,10 +46,10 @@
     <p id="message" aria-live="polite"></p> <!-- ari-live allows screen readers to announce updates-->
 
     <!-- Displaying the number of turns -->
-    <p>No. of Moves: <span id="move-count">0</span></p>
+    <p><strong>No. of Moves: </strong><span id="move-count">0</span></p>
 
     <!-- Displaying the minimum number of moves -->
-     <p>No. of Moves for Best Solution: <span id="minimum-moves"></span></p>
+     <p><strong>No. of Moves for Best Solution:</strong><span id="minimum-moves"></span></p>
     
 </body>
 

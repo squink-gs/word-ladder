@@ -1,0 +1,3 @@
+Word Ladder Bugs:
+
+- Add logic to prevent getting two words that have no solution.

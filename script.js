@@ -48,7 +48,7 @@ function validMove(guess, lastWord) {
         let wordALetter = guess[i];
         let wordBLetter = lastWord[i];
 
-        // Comparing the words leter by letter:
+        // Comparing the words letter by letter:
         if (wordALetter !== wordBLetter) {
             shiftCount += 1;
         }
@@ -71,7 +71,7 @@ function validMove(guess, lastWord) {
     return isValid;
 }
 
-// Initilaizing the current word to the starting word:
+// Initializing the current word to the starting word:
 let startWord = "";
 let targetWord = "";
 let currentWord = "";
@@ -220,21 +220,37 @@ function bfs(start, target, getNeighbors) {
 
 async function initializeGame() {
     await loadGameWords(); // waits for word data to load in
-    // TODO: Make sure these words can't be the same
     startWord = wordPool[Math.floor(Math.random() * wordPool.length)];
-    game.startWord = startWord;
     targetWord = wordPool[Math.floor(Math.random() * wordPool.length)];
+    console.assert(startWord !== targetWord, "Words must be different");
+    
+    /* Regenerating the startWord in fail cases: 
+        1) startWord is the same as targetWord
+        2) there is no solution to the puzzle
+    */
+
+    let path = bfs(startWord, targetWord, getNeighbors);
+    
+    while (path === null || startWord == targetWord) {
+        console.log("Invalid puzzle, regenerating the startWord.")
+        startWord = wordPool[Math.floor(Math.random() * wordPool.length)];
+        path = bfs(startWord, targetWord, getNeighbors);
+        
+        console.log("New start word: ", startWord);
+        console.log(path);
+    }
+
+    game.startWord = startWord;
     game.targetWord = targetWord;
     currentWord = startWord;
-    
+
     // Displaying both the startWord and the targetWord:
     document.querySelector("#start-word").textContent = startWord;
     document.querySelector("#target-word").textContent = targetWord;
     
     // Calcualting and displaying optimal solution:
-    const path = bfs(startWord, targetWord, getNeighbors);
-    const optimalSolution = path === null ? null : path.length - 1;
-    document.querySelector("#minimum-moves").textContent = optimalSolution === null ? "No solution" : optimalSolution;
+    const optimalSolution = path.length - 1;
+    document.querySelector("#minimum-moves").textContent = optimalSolution;
     
     // Buttons start out disabled to prevent usage before data loads in, this turns them back on:
     document.querySelector("#guess-form button").disabled = false;

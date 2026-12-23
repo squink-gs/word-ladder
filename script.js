@@ -5,6 +5,15 @@ console.log("Script successfully connected.")
 let wordSet = new Set();
 let wordPool = [];
 
+const today = new Date();
+
+const formattedDate = today.toLocaleDateString("en-US", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+});
+
 async function loadWordList(filename) {
     const response =  await fetch(filename);
 
@@ -104,6 +113,9 @@ guessForm.addEventListener("submit", (event) => {
         const boldWord = document.createElement("strong");
         // Adding the guess to the word ladder;
         boldWord.textContent = userGuess;
+
+
+        
         validGuess.appendChild(boldWord);
         wordLadder.appendChild(validGuess);
         currentWord = userGuess;
@@ -148,7 +160,7 @@ reset.addEventListener("click", (event) => {
     document.querySelector("#guess-form button").disabled = false;
     
     // Clearing the history and message display:
-    while (wordLadder.children.length > 1) {
+    while (wordLadder.children.length > 0) {
         wordLadder.lastElementChild.remove(); 
     }
     messageDisplay.textContent = "";
@@ -247,6 +259,8 @@ async function initializeGame() {
     // Displaying both the startWord and the targetWord:
     document.querySelector("#start-word").textContent = startWord;
     document.querySelector("#target-word").textContent = targetWord;
+    // Displaying today's date on the header:
+    document.querySelector("#current-date").textContent = formattedDate;
     
     // Calcualting and displaying optimal solution:
     const optimalSolution = path.length - 1;

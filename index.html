@@ -7,28 +7,30 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1 id="title">Word Ladder</h1>
-    <!-- Displaying the instructions for playing the game -->
-    <section id="instructions">
-        <h3 id="instruction-header">How to Play:</h3>
-        <p> 
-            The goal of the game is to turn the starting word to the target word by changing only one letter at a time. All attempts must be real words and names do not count. 
-            <br>
-            May the odds be ever in your favor. 
-        </p>
-    </section>
-    
-    
-    <!-- Displaying the target word -->
-    <h3>Target Word:</h3>
-    <p><strong id="target-word"></strong></p>
+    <!-- Title + Current Date -->
+    <header class="page-header">
+        <h1 id="title">Word Ladder</h1>
+        <p id="current-date"></p>
+    </header>
 
-    <!-- Displaying the starting word -->
-    <h3>Starting Word:</h3>
-    <ol>
-        <li><strong id="start-word"></strong></li>
-    </ol> 
+    <!-- Puzzle Card  -->
+    <div class="puzzle-card">
+        <div class="word-pair">
+            <span id="start-word" class="word-box"></span>
+            <span class="arrow">&rarr;</span>
+            <span id="target-word" class="word-box"></span>
+        </div>
 
+        <!-- Displaying the minimum number of moves -->
+        <div class="stat">
+            <span id="minimum-moves"></span>
+            <span class="stat-label">Steps (Par)</span>
+        </div>
+    </div>
+
+    <!-- Displaying the guesses (rungs) -->
+    <ol></ol>
+    
     <!-- Creating a form for taking in the user's input -->
     <form id="guess-form">
         <input 
@@ -50,8 +52,15 @@
     <!-- Displaying the number of turns -->
     <p><strong>No. of Moves: </strong><span id="move-count">0</span></p>
 
-    <!-- Displaying the minimum number of moves -->
-     <p><strong>No. of Moves for Best Solution: </strong><span id="minimum-moves"></span></p>
+    <!-- Displaying the instructions for playing the game -->
+    <section id="instructions">
+        <h3 id="instruction-header">How to Play:</h3>
+        <p> 
+            The goal of the game is to turn the starting word to the target word by changing only one letter at a time. All attempts must be real English words, proper nouns are not allowed. 
+            <br>
+            May the odds be ever in your favor! 
+        </p>
+    </section>
     
 </body>
 

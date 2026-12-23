@@ -22,10 +22,18 @@
         </div>
 
         <!-- Displaying the minimum number of moves -->
-        <div class="stat">
-            <span id="minimum-moves"></span>
-            <span class="stat-label">Steps (Par)</span>
+        <div class="stats-container">
+            <div class="stat">
+                <span id="minimum-moves" class="stat-value"></span>
+                <span class="stat-label">Steps (Par)</span>
+            </div>
+
+            <div class="stat">
+                <span id="move-count" class="stat-value">0</span>
+                <span class="stat-label">Moves </span>
+            </div>
         </div>
+
     </div>
 
     <!-- Displaying the guesses (rungs) -->
@@ -48,9 +56,6 @@
 
     <!-- Creating a message area -->
     <p id="message" aria-live="polite"></p> <!-- ari-live allows screen readers to announce updates-->
-
-    <!-- Displaying the number of turns -->
-    <p><strong>No. of Moves: </strong><span id="move-count">0</span></p>
 
     <!-- Displaying the instructions for playing the game -->
     <section id="instructions">

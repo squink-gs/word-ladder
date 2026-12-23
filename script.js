@@ -108,16 +108,22 @@ guessForm.addEventListener("submit", (event) => {
 
     // Checking the validity of the move:
     if ( isAllowedWord(userGuess) && validMove(userGuess, currentWord ) && !(game.history.includes(userGuess) )) {
-        console.log("Valid move.")
         const validGuess = document.createElement("li")
         const boldWord = document.createElement("strong");
-        // Adding the guess to the word ladder;
-        boldWord.textContent = userGuess;
-
-
-        
+        // Adding the guess to the word ladder:
+        for (let i = 0; i < userGuess.length; i++) {
+            const letter = document.createElement("span");
+            letter.textContent = userGuess[i];
+            
+            if (userGuess[i] === game.targetWord[i]) {
+                letter.classList.add("correct-letter");
+            }
+            
+            boldWord.appendChild(letter);
+        }
         validGuess.appendChild(boldWord);
         wordLadder.appendChild(validGuess);
+        
         currentWord = userGuess;
 
         // Updating the game history to include guess:

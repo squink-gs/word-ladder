@@ -2,6 +2,7 @@ const next = document.querySelector("#next-btn");
 const start = document.querySelector("#start-btn");
 
 async function initializeHome() {
+    // Displaying today's date:
     displayDate();
     
     // Loading in word data:

@@ -190,3 +190,49 @@ ol {
     background-color: rgb(72, 138, 214);
     color: white;
 }
+
+/* GAME.HTML STYLING */
+
+.letter-tile {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #DFE5EF;
+    border-radius: 6px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #1E334D;
+    background-color: white;
+}
+
+.correct-letter {
+    background-color: rgb(82, 122, 96);
+    color: white;
+}
+
+.rung {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.ladder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+    gap: 20px;
+}
+
+/* Removes default margins that make the spacing look weird */
+#word-ladder {
+    margin: 0;
+    padding: 0;
+}
+
+/* Hides ordered list when empty */
+#word-ladder:empty {
+    display: none;
+}

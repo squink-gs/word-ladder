@@ -42,10 +42,39 @@ function validMove(guess, lastWord) {
     return isValid;
 }
 
+// A function that dynamically creates a new rung on the ladder:
+function createRung(word) {
+    const rung = document.createElement("div");
+    rung.classList.add("rung");
+
+    for (let i = 0; i < word.length; i++) {
+        const tile = document.createElement("span");
+        tile.classList.add("letter-tile");
+        tile.textContent = word[i];
+        rung.appendChild(tile);
+    }
+    return rung; 
+}
+
+const startRung = document.querySelector("#start-rung");
+const targetRung = document.querySelector("#target-rung");
+const activeRung = document.querySelector("#active-rung");
+
+function displayLadder() {
+    // Displaying the starting rung:
+    startRung.appendChild(createRung(puzzle.startWord));
+
+    // Displaying the empty active rung:
+    activeRung.appendChild(createRung(" ".repeat(puzzle.startWord.length)));
+    
+    // Displaying the target rung:
+    targetRung.appendChild(createRung(puzzle.targetWord));
+}
+
 // Initializing the current word to the starting word:
 let startWord = puzzle.startWord;
 let targetWord = puzzle.targetWord;
-let currentWord = puzzle.currentWord;
+let currentWord = startWord;
 
 let game = {
     startWord: startWord,
@@ -53,6 +82,22 @@ let game = {
     history: [startWord],
     status: "playing"
 };
+
+const guessInput = document.querySelector("#guess");
+
+guessInput.addEventListener("input", (event) => {
+    const typedWord = event.target.value.toUpperCase();
+    console.log(typedWord);
+    const tiles = activeRung.querySelectorAll(".letter-tile");
+
+    for (let i = 0; i < tiles.length; i++) {
+        if (typedWord[i] !== undefined) {
+            tiles[i].textContent = typedWord[i];
+        } else {
+            tiles[i].textContent = "";
+        }
+    }
+}); 
 
 // PROCESSING USER RESPONSES:
 const guessForm = document.querySelector("#guess-form");
@@ -135,13 +180,14 @@ reset.addEventListener("click", (event) => {
 });
 
 async function initializeGame() {
+    // Displaying today's date:
     displayDate();
     
     // Loading in word data:
     await loadGameWords();
 
     // Displaying the passed in puzzle:
-    displayPuzzle(puzzle);
+    displayLadder();
 
     // Enabling the `submit` and `restart` buttons:
     document.querySelector("#guess-form button").disabled = false;

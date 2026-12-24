@@ -1,29 +1,31 @@
-// Defining necessary variables for displaying today's date:
-const today = new Date();
-
-const formattedDate = today.toLocaleDateString("en-US", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-});
+const next = document.querySelector("#next-btn");
+const start = document.querySelector("#start-btn");
 
 async function initializeHome() {
+    displayDate();
+    
     // Loading in word data:
     await loadGameWords();
 
     // Generating our puzzle:
-    const puzzle = generatePuzzle();
+    let puzzle = generatePuzzle();
 
-    // Displaying both the startWord and the targetWord:
-    document.querySelector("#start-word").textContent = puzzle.startWord;
-    document.querySelector("#target-word").textContent = puzzle.targetWord;
-
-    // Displaying today's date on the header:
-    document.querySelector("#current-date").textContent = formattedDate;
+    // Displaying the puzzle:
+    displayPuzzle(puzzle);
     
-    // Displaying minimum moves required:
-    document.querySelector("#minimum-moves").textContent = puzzle.minimumMoves;
+    // Event listener for the `start` and `next` buttons:
+    next.addEventListener("click", (event) => {
+        puzzle = generatePuzzle();
+        displayPuzzle(puzzle);
+    });   
+
+    start.addEventListener("click", (event) => {
+        // Save the current selected puzzle:
+        sessionStorage.setItem("puzzle", JSON.stringify(puzzle));
+
+        // Navigating to the game page:
+        window.location.href = "game.html";
+    });   
 }
 
 initializeHome();

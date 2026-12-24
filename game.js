@@ -1,3 +1,5 @@
+const puzzle = JSON.parse(sessionStorage.getItem("puzzle"));
+
 // Creating a function to check whether or not a guess is an allowed word:
 function isAllowedWord(guess) { 
     let isAllowed = false;
@@ -41,9 +43,9 @@ function validMove(guess, lastWord) {
 }
 
 // Initializing the current word to the starting word:
-let startWord = "";
-let targetWord = "";
-let currentWord = "";
+let startWord = puzzle.startWord;
+let targetWord = puzzle.targetWord;
+let currentWord = puzzle.currentWord;
 
 let game = {
     startWord: startWord,
@@ -113,7 +115,7 @@ guessForm.addEventListener("submit", (event) => {
 })
 
 // Resetting the game:
-const reset = document.querySelector("#restart")
+const reset = document.querySelector("#restart");
 reset.addEventListener("click", (event) => {
     currentWord = startWord;
     game.history = [startWord]; // resets history to an array containing only startWord 
@@ -130,4 +132,20 @@ reset.addEventListener("click", (event) => {
         wordLadder.lastElementChild.remove(); 
     }
     messageDisplay.textContent = "";
-})
+});
+
+async function initializeGame() {
+    displayDate();
+    
+    // Loading in word data:
+    await loadGameWords();
+
+    // Displaying the passed in puzzle:
+    displayPuzzle(puzzle);
+
+    // Enabling the `submit` and `restart` buttons:
+    document.querySelector("#guess-form button").disabled = false;
+    document.querySelector("#restart").disabled = false;
+}
+
+initializeGame();

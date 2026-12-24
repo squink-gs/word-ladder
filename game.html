@@ -4,8 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Word Ladder — Play</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Title + Current Date -->
+    <header class="page-header">
+        <h1 id="title">Word Ladder</h1>
+        <p id="current-date"></p>
+    </header>
+    
     <!-- Puzzle Card  -->
     <div class="puzzle-card">
         <div class="word-pair">
@@ -46,13 +53,14 @@
     <!-- Creating a reset button -->
     <button id="restart" disabled type="reset">Reset</button>
 
+    <!-- Creating a `back` button to navigate to the homepage -->
+
     <!-- Creating a message area -->
-    <p id="message" aria-live="polite"></p> <!-- ari-live allows screen readers to announce updates-->
+    <p id="message" aria-live="polite"></p> <!-- aria-live allows screen readers to announce updates-->
 </body>
 
 <!-- Coneecting the game HTML page to its corresponding JS files -->
 <script src="puzzle.js"></script>
 <script src="game.js"></script>
-
 
 </html>

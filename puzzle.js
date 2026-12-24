@@ -1,3 +1,19 @@
+// Shared function to dispaly today's date:
+function displayDate() {
+    // Defining necessary variables:
+    const today = new Date();
+
+    const formattedDate = today.toLocaleDateString("en-US", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    // Displaying the date on the header:
+    document.querySelector("#current-date").textContent = formattedDate;
+}
+
 // Creating a function to read in a list of valid English words (this only includes 4 letter words for now):
 let wordSet = new Set();
 let wordPool = [];
@@ -103,7 +119,11 @@ function generatePuzzle() {
 
     while (path === null || startWord == targetWord) {
         console.log("Invalid puzzle, regenerating the startWord.")
+        
+        // Note: Regenerating both words reduces the time to find a new solvable puzzle 
         startWord = wordPool[Math.floor(Math.random() * wordPool.length)];
+        targetWord = wordPool[Math.floor(Math.random() * wordPool.length)];
+
         path = bfs(startWord, targetWord, getNeighbors);
     }
 
@@ -114,4 +134,14 @@ function generatePuzzle() {
         targetWord,
         minimumMoves
     }
+}
+
+// Shared function for displaying puzzle:
+function displayPuzzle(puzzle) {
+    // Displaying both the startWord and the targetWord:
+    document.querySelector("#start-word").textContent = puzzle.startWord;
+    document.querySelector("#target-word").textContent = puzzle.targetWord;
+
+    // Displaying minimum moves required:
+    document.querySelector("#minimum-moves").textContent = puzzle.minimumMoves;
 }

@@ -90,3 +90,28 @@ function bfs(start, target, getNeighbors) {
 
     return null; // The target is unreachable
 }
+
+function generatePuzzle() {
+    let startWord = wordPool[Math.floor(Math.random() * wordPool.length)];
+    let targetWord = wordPool[Math.floor(Math.random() * wordPool.length)];
+    
+    /* Regenerating the startWord in fail cases: 
+        1) startWord is the same as targetWord
+        2) there is no solution to the puzzle
+    */
+    let path = bfs(startWord, targetWord, getNeighbors);
+
+    while (path === null || startWord == targetWord) {
+        console.log("Invalid puzzle, regenerating the startWord.")
+        startWord = wordPool[Math.floor(Math.random() * wordPool.length)];
+        path = bfs(startWord, targetWord, getNeighbors);
+    }
+
+    const minimumMoves = path.length - 1;
+
+    return {
+        startWord,
+        targetWord,
+        minimumMoves
+    }
+}

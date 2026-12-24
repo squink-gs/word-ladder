@@ -7,6 +7,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Adding a nav bar -->
+     <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="instructions.html">How to Play</a></li>
+        </ul>
+     </nav>
+    
     <!-- Title + Current Date -->
     <header class="page-header">
         <h1 id="title">Word Ladder</h1>
@@ -35,41 +42,11 @@
         </div>
 
     </div>
-
-    <!-- Displaying the guesses (rungs) -->
-    <ol></ol>
-    
-    <!-- Creating a form for taking in the user's input -->
-    <form id="guess-form">
-        <input 
-            type="text" 
-            id="guess" 
-            placeholder="Enter your guess" 
-            autocomplete="off"
-            required>
-
-        <button type="submit" disabled>Submit</button>
-    </form>
-
-    <!-- Creating a reset button -->
-    <button id="restart" disabled type="reset">Reset</button>
-
-    <!-- Creating a message area -->
-    <p id="message" aria-live="polite"></p> <!-- ari-live allows screen readers to announce updates-->
-
-    <!-- Displaying the instructions for playing the game -->
-    <section id="instructions">
-        <h3 id="instruction-header">How to Play:</h3>
-        <p> 
-            The goal of the game is to turn the starting word to the target word by changing only one letter at a time. All attempts must be real English words, proper nouns are not allowed. 
-            <br>
-            May the odds be ever in your favor! 
-        </p>
-    </section>
     
 </body>
 
-<!-- Connecting the HTML to JavaScript file -->
-<script src="script.js"></script>
+<!-- Connecting the homepage HTML file to the JS files -->
+<script src="puzzle.js"></script>
+<script src="index.js"></script>
 
 </html>

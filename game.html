@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Ladder — Play</title>
+</head>
+<body>
+    <!-- Puzzle Card  -->
+    <div class="puzzle-card">
+        <div class="word-pair">
+            <span id="start-word" class="word-box"></span>
+            <span class="arrow">&rarr;</span>
+            <span id="target-word" class="word-box"></span>
+        </div>
+
+        <!-- Displaying the minimum number of moves -->
+        <div class="stats-container">
+            <div class="stat">
+                <span id="minimum-moves" class="stat-value"></span>
+                <span class="stat-label">Steps (Par)</span>
+            </div>
+
+            <div class="stat">
+                <span id="move-count" class="stat-value">0</span>
+                <span class="stat-label">Moves </span>
+            </div>
+        </div>
+
+    </div>
+    <!-- Displaying the guesses (rungs) -->
+    <ol></ol>
+    
+    <!-- Creating a form for taking in the user's input -->
+    <form id="guess-form">
+        <input 
+            type="text" 
+            id="guess" 
+            placeholder="Enter your guess" 
+            autocomplete="off"
+            required>
+
+        <button type="submit" disabled>Submit</button>
+    </form>
+
+    <!-- Creating a reset button -->
+    <button id="restart" disabled type="reset">Reset</button>
+
+    <!-- Creating a message area -->
+    <p id="message" aria-live="polite"></p> <!-- ari-live allows screen readers to announce updates-->
+</body>
+
+<!-- Coneecting the game HTML page to its corresponding JS files -->
+<script src="puzzle.js"></script>
+<script src="game.js"></script>
+
+
+</html>

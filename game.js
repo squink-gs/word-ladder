@@ -43,7 +43,7 @@ function validMove(guess, lastWord) {
 }
 
 // A function that dynamically creates a new rung on the ladder:
-function createRung(word) {
+function createRung(word, highlight = false) {
     const rung = document.createElement("div");
     rung.classList.add("rung");
 
@@ -51,8 +51,13 @@ function createRung(word) {
         const tile = document.createElement("span");
         tile.classList.add("letter-tile");
         tile.textContent = word[i];
+        if (highlight && word[i] === game.targetWord[i]) {
+            tile.classList.add("correct-letter");
+        }
         rung.appendChild(tile);
     }
+
+
     return rung; 
 }
 
@@ -85,9 +90,7 @@ let game = {
 
 const guessInput = document.querySelector("#guess");
 
-guessInput.addEventListener("input", (event) => {
-    const typedWord = event.target.value.toUpperCase();
-    console.log(typedWord);
+function updateActiveRung(typedWord) {
     const tiles = activeRung.querySelectorAll(".letter-tile");
 
     for (let i = 0; i < tiles.length; i++) {
@@ -97,6 +100,11 @@ guessInput.addEventListener("input", (event) => {
             tiles[i].textContent = "";
         }
     }
+}
+
+guessInput.addEventListener("input", (event) => {
+    const typedWord = event.target.value.toUpperCase();
+    updateActiveRung(typedWord);
 }); 
 
 // PROCESSING USER RESPONSES:
@@ -106,31 +114,18 @@ const moveDisplay = document.querySelector("#move-count");
 const wordLadder = document.querySelector("ol");
 let moveCount = 0;
 
+// Submit button event listener:
 guessForm.addEventListener("submit", (event) => {
     event.preventDefault(); // prevents the page from reloading
     const userGuess = document.querySelector("#guess").value.toUpperCase();
     document.querySelector("#message").textContent = "";
-    console.log(userGuess);
-    console.log("Guess submitted.");
 
     // Checking the validity of the move:
-    if ( isAllowedWord(userGuess) && validMove(userGuess, currentWord ) && !(game.history.includes(userGuess) )) {
-        const validGuess = document.createElement("li")
-        const boldWord = document.createElement("strong");
-        // Adding the guess to the word ladder:
-        for (let i = 0; i < userGuess.length; i++) {
-            const letter = document.createElement("span");
-            letter.textContent = userGuess[i];
-            
-            if (userGuess[i] === game.targetWord[i]) {
-                letter.classList.add("correct-letter");
-            }
-            
-            boldWord.appendChild(letter);
-        }
-        validGuess.appendChild(boldWord);
-        wordLadder.appendChild(validGuess);
-        
+    if ( isAllowedWord(userGuess) && validMove(userGuess, currentWord) && !(game.history.includes(userGuess) )) {
+        const guessItem = document.createElement("li")
+        const completedRung = createRung(userGuess, true);
+        guessItem.appendChild(completedRung);
+        wordLadder.appendChild(guessItem);
         currentWord = userGuess;
 
         // Updating the game history to include guess:
@@ -152,14 +147,15 @@ guessForm.addEventListener("submit", (event) => {
     }
     
     // Resetting the text field to clear old guess:
-    document.querySelector("#guess").value = "";
+    guessInput.value = "";
+    updateActiveRung("");
 
     // Logging useful game stats:
     console.log(game.history);
     console.log(`No. of moves: ${moveCount}`);
 })
 
-// Resetting the game:
+// Reset button event listener:
 const reset = document.querySelector("#restart");
 reset.addEventListener("click", (event) => {
     currentWord = startWord;
@@ -168,7 +164,8 @@ reset.addEventListener("click", (event) => {
     console.log(`No. of Moves Post Reset: ${moveCount}`);
     moveDisplay.textContent = moveCount;
     
-    document.querySelector("#guess").value = "";
+    guessInput.value = "";
+    updateActiveRung("");
     document.querySelector("#guess").disabled = false;
     document.querySelector("#guess-form button").disabled = false;
     
@@ -188,6 +185,7 @@ async function initializeGame() {
 
     // Displaying the passed in puzzle:
     displayLadder();
+    document.querySelector("#minimum-moves").textContent = puzzle.minimumMoves;
 
     // Enabling the `submit` and `restart` buttons:
     document.querySelector("#guess-form button").disabled = false;

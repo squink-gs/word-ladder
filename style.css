@@ -144,6 +144,28 @@ body {
     color: #526584;
 }
 
+.game-page .stats-container {
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.game-page .stat {
+    gap: 4px;
+}
+
+.game-page .stat-label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #526584;
+}
+
+.game-page .stat-value {
+    font-size: 18px;
+}
+
 /* Visually differentiates the correct letters */
 .correct-letter {
     color: rgb(53, 168, 68);
@@ -175,7 +197,7 @@ body {
 }
 
 ol {
-    list-style-position: inside;
+    list-style-position: outside;
     text-align: center;
     padding-left: 0;
 }
@@ -230,6 +252,23 @@ ol {
 #word-ladder {
     margin: 0;
     padding: 0;
+    list-style-position: outside;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#word-ladder li::marker {
+    color: #526584;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    
+}
+
+#word-ladder li {
+    padding-left: 15px;
+    margin-left: -15px;
 }
 
 /* Hides ordered list when empty */
